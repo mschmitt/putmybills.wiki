@@ -14,10 +14,10 @@ Bei putmybills handelt es sich um einen Uploader für das Dokumentenmanagement v
 
 # Integration
 
-* gmi-upload akzeptiert die folgenden Optionen auch als Umgebungsvariablen:
-  * $GMI_APIKEY statt -a/--apikey
-  * $GMI_DOCTYPE statt -d/--doctype
-  * $GMI_DOCNOTE statt -n/--docnote
+* **gmi-upload** akzeptiert die folgenden Optionen auch als Umgebungsvariablen:
+  * `$GMI_APIKEY` statt `-a/--apikey`
+  * `$GMI_DOCTYPE` statt `-d/--doctype`
+  * `$GMI_DOCNOTE` statt `-n/--docnote`
 
 
 # Kompatibilität
@@ -32,5 +32,5 @@ Bei putmybills handelt es sich um einen Uploader für das Dokumentenmanagement v
 
 # FIXME/TODO
 
-* gmi-putdir wird, wenn es auf ein korruptes PDF trifft, immer wieder versuchen, es erneut hochzuladen. -> Antwort vom API auswerten und zusätzliches xattr für explizit abgelehnte Dokumente einführen. (Spielt in der Praxis vermutlich keine Rolle.)
+* **gmi-putdir** wird, wenn es auf ein korruptes PDF trifft, immer wieder versuchen, es erneut hochzuladen. -> Antwort vom API auswerten und zusätzliches xattr für explizit abgelehnte Dokumente einführen. (Spielt in der Praxis vermutlich keine Rolle.)
 * Binären Download anbieten
