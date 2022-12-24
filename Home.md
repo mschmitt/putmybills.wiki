@@ -39,7 +39,7 @@ Bei putmybills handelt es sich um einen Uploader für das Dokumentenmanagement v
 * Warum nicht per Mail?
   * Mail ist kein Filetransferprotokoll und erlaubt es nicht, den Uploadstatus genau zu erfassen.
 * Warum Extended Attributes?
-  * Keine unterstützende Infrastruktur erforderlich (Datenbank, sqlite o.ä.)
+  * Keine unterstützende Infrastruktur erforderlich (Datenbank, sqlite, Filialdateien o.ä.)
   * Keine Datei- und Pfadnamen (oder andere Attribute wie z.B. Prüfsummen) die in einer Datenbank gespeichert werden müssen
   * Uploadstatus ist direkt mit der Datei verbunden
   * Sah wie ne gute Idee aus, fliegt aber mangels Eignung für Backup und Restore und mangelnder Cross-Plattform-Kompatibilität vorm Release wieder raus.
