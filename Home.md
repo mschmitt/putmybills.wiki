@@ -42,10 +42,12 @@ Bei putmybills handelt es sich um einen Uploader für das Dokumentenmanagement v
   * Keine unterstützende Infrastruktur erforderlich (Datenbank, sqlite o.ä.)
   * Keine Datei- und Pfadnamen (oder andere Attribute wie z.B. Prüfsummen) die in einer Datenbank gespeichert werden müssen
   * Uploadstatus ist direkt mit der Datei verbunden
+  * Sah wie ne gute Idee aus, fliegt aber mangels Eignung für Backup und Restore und mangelnder Cross-Plattform-Kompatibilität vorm Release wieder raus.
 * Wann Windows?
-  * Gegen Windows-Support spricht nur wenig; es müsste lediglich von den UNIX-Attributen auf NTFS abstrahiert werden.
+  * Sobald keine xattrs mehr benutzt werden.
 
 # FIXME/TODO
 
+* Alternative für xattrs finden.
 * **gmi-putdir** wird, wenn es auf ein korruptes PDF trifft, immer wieder versuchen, es erneut hochzuladen. -> Antwort vom API auswerten und zusätzliches xattr für explizit abgelehnte Dokumente einführen. (Spielt in der Praxis vermutlich (d.h.: hoffentlich) keine Rolle.)
 * Binären Download anbieten
