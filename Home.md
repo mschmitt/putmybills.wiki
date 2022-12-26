@@ -5,7 +5,6 @@ Bei putmybills handelt es sich um einen Uploader für das Dokumentenmanagement v
 # Komponenten
 
 * **cmd/gmi-upload** - Die Kernkomponente, die nichts anderes kann als einzelne Dokumente hochladen
-* **cmd/gmi-stat** - Hilfsprogramm, um den in den extended Attributes gespeicherten Upload-Status von Dateien abzufragen
 * **assets/gmi-putdir** - Wrapper für gmi-upload, um ein ganzes Verzeichnis voller Dateien hochzuladen
 * **init/gmi-putdir.{service,timer}** - Systemd-Timer um automatische Uploads zu steuern
 * **init/gmi-putdir.example-default** - Konfigurationsdatei für den genannten Timer, kommt nach /etc/default/gmi-putdir
@@ -28,7 +27,6 @@ Bei putmybills handelt es sich um einen Uploader für das Dokumentenmanagement v
 
 * Go 1.19
 * Bash
-* UNIX-Dateisystem mit Unterstützung für [extended Attributes](https://en.wikipedia.org/wiki/Extended_file_attributes)
 
 # Siehe auch
 
@@ -38,15 +36,11 @@ Bei putmybills handelt es sich um einen Uploader für das Dokumentenmanagement v
 
 * Warum nicht per Mail?
   * Mail ist kein Filetransferprotokoll und erlaubt es nicht, den Uploadstatus genau zu erfassen.
-* Warum Extended Attributes?
-  * Keine unterstützende Infrastruktur erforderlich (Datenbank, sqlite, Filialdateien o.ä.)
-  * Keine Datei- und Pfadnamen (oder andere Attribute wie z.B. Prüfsummen) die in einer Datenbank gespeichert werden müssen
-  * Uploadstatus ist direkt mit der Datei verbunden
-  * Sah wie ne gute Idee aus, fliegt aber mangels Eignung für Backup und Restore bald wieder raus.
 * Wann Windows?
-  * Sobald keine xattrs mehr benutzt werden.
+  * **gmi-upload** müsste funktionieren, ist aber nicht getestet.
 
 # FIXME/TODO
 
-* **gmi-putdir** wird, wenn es auf ein korruptes PDF trifft, immer wieder versuchen, es erneut hochzuladen. -> Antwort vom API auswerten und zusätzliches Metadatum für explizit abgelehnte Dokumente einführen. (Spielt in der Praxis vermutlich (d.h.: hoffentlich) keine Rolle.)
 * Binären Download anbieten
+* Use of environment variables /etc/default/gmi-putdir -> systemd-service -> gmi-putdir -> gmi-upload considered too complicated.
+* **gmi-putdir** evtl. zwecks Windows-Kompatibilität in go reimplementieren.
