@@ -40,7 +40,7 @@ Bei **putmybills** handelt es sich um einen Uploader für das Dokumentenmanageme
   * Gesetzt werden sie alle in **/etc/default/gmi-putdir**.
   * In den Kontext der Ausführung von **gmi-putdir** kommen sie über **gmi-putdir.service**
   * In den Kontext der Ausführung von **gmi-upload** kommen sie über **gmi-putdir** (das Script)
-  * `$GMI_PUTDIR `wird direkt von **gmi-putdir.service** als Variable eingesetzt beim Aufruf von `gmi-putdir "${GMI_PUTDIR}"`
+  * `$GMI_PUTDIR` wird direkt von **gmi-putdir.service** als Variable eingesetzt beim Aufruf von `gmi-putdir "${GMI_PUTDIR}"`
   * `$GMI_MOVETO` wird in **gmi-putdir** ausgewertet, um Dokumente nach erfolgreichem Upload zu verschieben.
   * `$GMI_APIKEY` und `$GMI_DOCTYPE` kommen über **gmi-putdir.service** und **gmi-putdir** in die Umgebung von **gmi-upload**.
 * Wann Windows?
