@@ -1,6 +1,6 @@
 # putmybills
 
-Bei putmybills handelt es sich um einen Uploader für das Dokumentenmanagement von [GetMyInvoices.com](getmyinvoices.com).
+Bei **putmybills **handelt es sich um einen Uploader für das Dokumentenmanagement von [GetMyInvoices.com](getmyinvoices.com).
 
 # Komponenten
 
@@ -21,7 +21,7 @@ Bei putmybills handelt es sich um einen Uploader für das Dokumentenmanagement v
 
 * Wir haben zwei Scanner, die nur Mail und Ablage per Samba können.
 * Diese legen die PDFs auf ein Samba-Share.
-* gmi-putdir.{timer,service} sucht alle 5 Minuten nach neuen Dateien, und übergibt sie an gmi-upload.
+* **gmi-putdir** sucht über **gmi-putdir.{timer,service}** alle 5 Minuten nach neuen Dateien, und übergibt sie an **gmi-upload**.
 
 # Kompatibilität
 
@@ -35,12 +35,19 @@ Bei putmybills handelt es sich um einen Uploader für das Dokumentenmanagement v
 # FAQ
 
 * Warum nicht per Mail?
-  * Mail ist kein Filetransferprotokoll und erlaubt es nicht, den Uploadstatus genau zu erfassen.
+  * Mail ist kein Filetransferprotokoll und erlaubt es nicht, den Uploadstatus zu dokumentieren.
+* Wer konsumiert welche Umgebungsvariable?
+  * Gesetzt werden sie alle in **/etc/default/gmi-putdir**.
+  * In den Kontext der Ausführung von **gmi-putdir** kommen sie über **gmi-putdir.service**
+  * In den Kontext der Ausführung von **gmi-upload** kommen sie über **gmi-putdir** (das Script)
+  * `$GMI_PUTDIR `wird direkt von **gmi-putdir.service** als Variable eingesetzt beim Aufruf von `gmi-putdir "${GMI_PUTDIR}"`
+  * `$GMI_MOVETO` wird in **gmi-putdir** ausgewertet, um Dokumente nach erfolgreichem Upload zu verschieben.
+  * `$GMI_APIKEY` und `$GMI_DOCTYPE` kommen über **gmi-putdir.service** und **gmi-putdir** in die Umgebung von **gmi-upload**.
 * Wann Windows?
-  * **gmi-upload** müsste funktionieren, ist aber nicht getestet.
+  * **gmi-upload** funktioniert unter Windows, die restliche Integration, insbesondere in Form von **gmi-putdir**, fehlt derzeit.
 
 # FIXME/TODO
 
 * Binären Download anbieten
-* Use of environment variables /etc/default/gmi-putdir -> systemd-service -> gmi-putdir -> gmi-upload considered too complicated.
+* Use of environment variables /etc/default/gmi-putdir -> systemd -> gmi-putdir -> gmi-upload considered too complicated.
 * **gmi-putdir** evtl. zwecks Windows-Kompatibilität in go reimplementieren.
