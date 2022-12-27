@@ -1,6 +1,6 @@
 # putmybills
 
-Bei **putmybills** handelt es sich um einen Uploader für das Dokumentenmanagement von [GetMyInvoices.com](getmyinvoices.com).
+Bei **putmybills** handelt es sich um einen Uploader für das Dokumentenmanagement von [GetMyInvoices.com](https://getmyinvoices.com).
 
 # Komponenten
 
