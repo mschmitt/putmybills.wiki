@@ -51,3 +51,7 @@ Bei **putmybills** handelt es sich um einen Uploader für das Dokumentenmanageme
 * Binären Download anbieten
 * Use of environment variables /etc/default/gmi-putdir -> systemd -> gmi-putdir -> gmi-upload considered too complicated.
 * **gmi-putdir** evtl. zwecks Windows-Kompatibilität in go reimplementieren.
+* Andere Fehlerbehandlung (erneut versuchen) für transiente Fehler:
+  * HTTP 403 / Code 429 / Rate limit
+  * HTTP 422 / Code 105 / Rate limit
+  * HTTP 503
